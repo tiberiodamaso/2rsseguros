@@ -2,7 +2,7 @@
 
 Site estático (HTML + CSS + JS puros, sem build e sem dependências) da 2R'S Seguros, corretora de plano de saúde. Objetivo: gerar conversas no WhatsApp.
 
-> Produção: https://2rsseguros.com.br (branch `main`, GitHub Pages). Pré-visualização: https://2rsseguros-prototipo.weebby.workers.dev (branch `prototipo`, Cloudflare). Ver [Publicação](#publicação). Itens em aberto: [PENDENCIAS.md](PENDENCIAS.md).
+> Produção: https://2rsseguros.com.br (branch `main`, GitHub Pages). Ver [Publicação](#publicação). Itens em aberto: [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Páginas
 
@@ -20,9 +20,9 @@ assets/js/config.js        número, mensagens e horário do WhatsApp
 assets/js/site.js          links de WhatsApp, dataLayer, indicador de horário, banner de cookies
 assets/fonts/              Plus Jakarta Sans (400/600/800), auto-hospedada
 assets/img/                logo (PNG para Open Graph, WebP no site)
-_headers                   só Cloudflare: noindex da pré-visualização + cache (o GitHub Pages ignora)
-wrangler.jsonc             só Cloudflare: configuração do Worker
-.assetsignore              só Cloudflare: arquivos que o Worker não publica (README, PENDENCIAS, configs)
+_headers                   legado do Cloudflare (pré-visualização desativada); o GitHub Pages ignora
+wrangler.jsonc             legado do Cloudflare: configuração do Worker
+.assetsignore              legado do Cloudflare: arquivos que o Worker não publicava
 CNAME                      domínio do GitHub Pages — não apagar
 ```
 
@@ -37,29 +37,15 @@ Os caminhos são absolutos (`/assets/...`), então o site precisa ser servido **
 
 ## Publicação
 
-Os dois branches têm **o mesmo código**; o que muda é onde cada um é publicado:
-
-| | Produção | Pré-visualização |
-|---|---|---|
-| Branch | `main` | `prototipo` |
-| Onde | GitHub Pages | Cloudflare Worker `2rsseguros-prototipo` |
-| URL | https://2rsseguros.com.br | https://2rsseguros-prototipo.weebby.workers.dev |
-| Google | indexa (sitemap + robots) | **não** indexa: o `_headers` manda `X-Robots-Tag: noindex` |
-
-Fluxo para uma mudança:
+O site é publicado pelo **GitHub Pages** a partir do branch **`main`**: cada `git push` no `main` vai ao ar em https://2rsseguros.com.br em ~1 minuto. Trabalhe direto no `main`:
 
 ```bash
-git checkout prototipo        # editar, commitar
-git push                      # Cloudflare publica em ~1 min → mostrar ao cliente
-git checkout main             # depois da aprovação
-git merge --ff-only prototipo
-git push                      # GitHub Pages publica em ~1 min
-git checkout prototipo
+git checkout main
+# editar, testar localmente (ver "Rodar localmente"), commitar
+git push
 ```
 
-Não commite direto no `main`: o `--ff-only` exige que o `main` nunca fique à frente do `prototipo`.
-
-Configuração do Worker no Cloudflare: branch de produção `prototipo`, build command vazio, deploy command `npx wrangler deploy`, root directory `/`; publica a raiz do repo (`"assets": { "directory": "./" }`) menos o que está no `.assetsignore`. **Não** adicione `2rsseguros.com.br` como domínio do Worker — e, se um dia a produção for para o Cloudflare, tire antes o bloco `X-Robots-Tag` do `_headers`.
+O branch `prototipo` e o Worker do Cloudflare (`2rsseguros-prototipo`, https://2rsseguros-prototipo.weebby.workers.dev) serviram para o cliente aprovar o site antes do lançamento e **não são mais usados**. O Worker continua publicando a última versão do `prototipo`, fora do Google pelo `X-Robots-Tag: noindex` do `_headers`. Se um dia ele voltar a ser usado como pré-visualização, aponte o branch de produção do Worker para outro branch e **não** adicione `2rsseguros.com.br` como domínio dele.
 
 No GitHub Pages, o `.nojekyll` faz os arquivos irem como estão; README e PENDENCIAS ficam acessíveis no domínio, mas o `robots.txt` bloqueia `*.md` para buscadores.
 
@@ -109,9 +95,9 @@ Junto, o site chama `gtag('consent', 'update', {...})` com `ad_storage`, `ad_use
 1. Variáveis da camada de dados: `wa_location`, `wa_page`, `wa_product`.
 2. Acionador: Evento personalizado `whatsapp_click`.
 3. Tags: evento GA4 (ex.: `whatsapp_click` ou `generate_lead`, com os três parâmetros) e conversão do Google Ads com o mesmo acionador.
-4. **Filtre por hostname** (`Page Hostname` igual a `2rsseguros.com.br`) nas tags de GA4 e Ads — senão as visitas à pré-visualização (`*.workers.dev`) e ao `localhost` entram nas métricas reais.
+4. **Filtre por hostname** (`Page Hostname` igual a `2rsseguros.com.br`) nas tags de GA4 e Ads — senão as visitas ao `localhost` (e à antiga pré-visualização em `*.workers.dev`) entram nas métricas reais.
 5. Nas configurações de consentimento das tags, use as verificações nativas do Consent Mode (Google Ads e GA4 já respeitam `ad_storage` / `analytics_storage`).
 
 ### CSP
 
-As páginas têm uma Content-Security-Policy em `<meta>`. Ela já libera GTM, GA4 e Google Ads (`googleadservices.com`, `googleads.g.doubleclick.net`, `www.google.com`). Qualquer outra ferramenta adicionada pelo GTM (Meta Pixel, Hotjar, widget de avaliações etc.) será **bloqueada em silêncio** até o domínio ser incluído na CSP das 4 páginas — confira o console do navegador.
+As páginas têm uma Content-Security-Policy em `<meta>`. Ela já libera GTM, GA4 e Google Ads (`www.googleadservices.com`, `googleads.g.doubleclick.net`, `ad.doubleclick.net`, `pagead2.googlesyndication.com`, `www.google.com`, `www.google.com.br`) em `img-src` e `connect-src`; `ad.doubleclick.net` e `pagead2.googlesyndication.com` recebem as medições de conversão do Ads (com e sem consentimento). Qualquer outra ferramenta adicionada pelo GTM (Meta Pixel, Hotjar, widget de avaliações etc.) será **bloqueada em silêncio** até o domínio ser incluído na CSP das 4 páginas — confira o console do navegador.
