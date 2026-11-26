@@ -19,6 +19,7 @@ Site aprovado pelo cliente e publicado em produção (https://2rsseguros.com.br)
 
 ## Decisões registradas
 
+- **26/11/2026 — Aviso de cookies passou para opt-out** (consentimento começa liberado; "Recusar" nega). Personalização de anúncios sempre negada. Base legal dos cookies: legítimo interesse. Risco: o guia de cookies da ANPD (out/2022) trata cookies de publicidade como dependentes de consentimento. Pendente: revisão jurídica ou ciência das sócias.
 - **Imagem institucional** — o site fala como empresa/equipe: sem fotos, nomes ou menções às sócias, sem "atendimento online" e sem cidades ou regiões (as regiões servem só para a segmentação no Google Ads; a landing empresarial diz "todo o Brasil").
 - **Plano individual** — só é comercializado em SP, mas o site não cita região; isso fica na segmentação geográfica da campanha individual/familiar.
 - **Avaliações do Google** — 3 avaliações reais publicadas na íntegra (primeiro nome e inicial do sobrenome), com link para o perfil (`https://share.google/1SWVw5Mm33m8Inv43`). Elas citam a Rita pelo nome e foram mantidas como estão — editar uma avaliação real a falsearia. Se o cliente preferir, trocar por outras do perfil que não citem nomes.

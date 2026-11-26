@@ -25,12 +25,12 @@
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=10">
-<!-- Consent Mode v2: padrão "denied" até o visitante aceitar (banner em site.js). Precisa vir ANTES do GTM. -->
+<!-- Consent Mode v2: padrão "granted" (opt-out); só fica "denied" se o visitante recusar (escolha salva em '2rs-consent', banner em site.js); ad_personalization é sempre "denied" (sem remarketing). Precisa vir ANTES do GTM. -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 (function(){var c=null;try{c=localStorage.getItem('2rs-consent');}catch(e){}
-var v=c==='granted'?'granted':'denied';
-gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v,wait_for_update:500});
+var v=c==='denied'?'denied':'granted';
+gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:'denied',analytics_storage:v,wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);})();
 </script>
 <!-- Google Tag Manager -->
@@ -70,7 +70,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 <script src="/assets/js/config.js?v=10" defer></script>
-<script src="/assets/js/site.js?v=10" defer></script>
+<script src="/assets/js/site.js?v=11" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -256,10 +256,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <p class="wa-status js-wa-status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="js-wa-status-text">Seg. a sex., 9h às 17h</span></p>
 </div>
 <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos cookies para medir visitas e melhorar nossos anúncios. <a href="/politica-de-privacidade/">Saiba mais</a>.</p>
+  <p>Usamos cookies para medir as visitas e os anúncios. Você pode recusar agora ou depois, em Preferências de cookies. <a href="/politica-de-privacidade/">Saiba mais</a>.</p>
   <div class="cookie-actions">
-    <button type="button" class="btn btn-ghost btn-sm js-consent-reject">Recusar</button>
-    <button type="button" class="btn btn-navy btn-sm js-consent-accept">Aceitar</button>
+    <button type="button" class="btn btn-navy btn-sm js-consent-reject">Recusar</button>
+    <button type="button" class="btn btn-navy btn-sm js-consent-accept">Entendi</button>
   </div>
 </div>
 </body>

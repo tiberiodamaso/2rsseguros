@@ -82,7 +82,7 @@
   setInterval(updateStatus, 60000);
 
   /* ---------- Banner de cookies (LGPD + Consent Mode v2) ---------- */
-  // O consentimento padrão ("denied") é definido inline no <head>, antes do GTM.
+  // O consentimento padrão ("granted", salvo recusa salva em '2rs-consent') é definido inline no <head>, antes do GTM.
 
   var KEY = '2rs-consent';
   var banner = document.getElementById('cookie-banner');
@@ -97,7 +97,7 @@
       window.gtag('consent', 'update', {
         ad_storage: value,
         ad_user_data: value,
-        ad_personalization: value,
+        ad_personalization: 'denied', // nunca personalizar anúncios (remarketing)
         analytics_storage: value
       });
     }
